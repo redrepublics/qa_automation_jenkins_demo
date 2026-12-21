@@ -1,11 +1,16 @@
-## Run tests in Jenkins
+## Запуск тестов в Jenkins
 
-Jenkins commands depend on the operating system of the agent running the job.
+В проекте используется Jenkins для демонстрации автоматического запуска тестов с двумя группами:
+
+- **Позитивные тесты** — тесты, которые должны проходить успешно.
+- **Негативные тесты** — тесты, которые намеренно завершаются с ошибкой, чтобы проверить, правильно ли Jenkins обнаруживает падения тестов.
+
+Команды Jenkins зависят от операционной системы агента.
 
 ### Windows
 
-1. Go to **Job → Configure → Build Steps → Execute Windows batch command**.
-2. Add the following commands:
+1. Перейдите в **Job → Configure → Build Steps → Execute Windows batch command**.
+2. Добавьте следующие команды:
 
 ```bat
 python -m venv venv
@@ -16,8 +21,8 @@ pytest tests
 
 ### Linux
 
-1. Go to **Job → Configure → Build Steps → Execute shell**.
-2. Add the following commands:
+1. Перейдите в **Job → Configure → Build Steps → Execute shell**.
+2. Добавьте следующие команды:
 
 ```bash
 python3 -m venv .venv
@@ -26,11 +31,19 @@ pip install -r requirements.txt
 pytest tests
 ```
 
-### What do these commands do?
+### Группы тестов
 
-- `python -m venv venv` / `python3 -m venv .venv` — creates a Python virtual environment.
-- `activate.bat` / `source .venv/bin/activate` — activates the virtual environment.
-- `pip install -r requirements.txt` — installs dependencies.
-- `pytest tests` — runs automated tests from the `tests` directory.
+Организуйте тесты в две группы:
 
-**Important:** Do not use `|| true` after the Pytest command. It forces the shell to return a successful exit code even when tests fail. Without it, Jenkins can correctly detect failed tests and mark the build as failed.
+- `tests/positive/` — тесты, которые должны проходить успешно.
+- `tests/negative/` — тесты, которые намеренно завершаются с ошибкой.
+
+Для запуска обеих групп используйте:
+
+```bash
+pytest tests/positive tests/negative
+```
+
+**Важно:** Не используйте `|| true` после Pytest. Эта конструкция скрывает код ошибки и может привести к тому, что Jenkins отметит сборку как успешную, даже если тесты завершились с ошибкой.
+
+Ожидаемый результат демонстрации — **неуспешная сборка Jenkins**, поскольку группа негативных тестов содержит намеренно падающие тесты.
