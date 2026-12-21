@@ -1,43 +1,30 @@
 # QA Automation Jenkins Demo
 
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">`{=html}
-`<img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest">`{=html}
-`<img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white" alt="Jenkins">`{=html}
-`<img src="https://img.shields.io/badge/Allure-Report-FF6A00?style=for-the-badge&logo=allure&logoColor=white" alt="Allure Report">`{=html}
-`<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<b>`{=html}Демонстрационный проект для отработки CI-процесса: запуск
-Pytest в Jenkins и публикация Allure Report.`</b>`{=html}
-```{=html}
-</p>
-```
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
+![Allure
+Report](https://img.shields.io/badge/Allure-Report-FF6A00?style=for-the-badge&logo=allure&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+**Демонстрационный проект для отработки CI-процесса: запуск Pytest в
+Jenkins и публикация Allure Report.**
+
 ## О проекте
 
 Репозиторий предназначен прежде всего для практики настройки и
 использования **Jenkins совместно с Allure Report**.
 
-Набор тестов в проекте демонстрационный: он не тестирует реальный
-продукт или бизнес-приложение. Тестовые сценарии нужны, чтобы проверить
-сам процесс выполнения тестов в CI, передачу результатов и отображение
-отчёта.
+Набор тестов демонстрационный: он не тестирует реальное приложение или
+бизнес-логику. Тестовые сценарии нужны, чтобы проверить запуск тестов в
+CI, передачу результатов и отображение отчёта.
 
-Основной сценарий:
-
-1.  Jenkins получает исходный код из GitHub.
-2.  На Jenkins-агенте подготавливается Python-окружение и
-    устанавливаются зависимости.
-3.  Jenkins запускает тесты с помощью Pytest.
-4.  Pytest сохраняет результаты для Allure в каталоге `allure-results`.
-5.  Настроенный в Jenkins Allure plugin использует эти результаты для
-    формирования и публикации отчёта в интерфейсе Jenkins.
+Основной сценарий: 1. Jenkins получает исходный код из GitHub. 2. На
+Jenkins-агенте подготавливается Python-окружение и устанавливаются
+зависимости. 3. Jenkins запускает тесты с помощью Pytest. 4. Pytest
+сохраняет результаты для Allure в каталоге `allure-results`. 5. Allure
+Jenkins Plugin использует эти результаты для формирования отчёта в
+интерфейсе Jenkins.
 
 ## Технологии
 
@@ -51,8 +38,6 @@ Pytest в Jenkins и публикация Allure Report.`</b>`{=html}
   Git / GitHub    Хранение исходного кода и получение проекта в Jenkins
 
 ## Структура репозитория
-
-Актуальная структура верхнего уровня:
 
 ``` text
 qa_automation_jenkins_demo/
@@ -71,16 +56,13 @@ addopts =
     --alluredir=allure-results
 ```
 
-Таким образом, при запуске Pytest результаты Allure записываются в
-`allure-results`. Этот каталог содержит исходные файлы результатов, а не
-готовый HTML-отчёт. HTML-отчёт формируется инструментом Allure на
-стороне Jenkins.
+При запуске Pytest результаты Allure записываются в `allure-results`.
+Это исходные файлы результатов, а не готовый HTML-отчёт. HTML-отчёт
+формируется на стороне Jenkins.
 
 ## Локальный запуск
 
 ### Windows
-
-Откройте терминал в корне проекта:
 
 ``` bat
 python -m venv venv
@@ -98,8 +80,7 @@ python -m pip install -r requirements.txt
 python -m pytest test
 ```
 
-Если в вашей среде команда `python3` недоступна, проверьте наличие
-`python` и используйте соответствующее имя исполняемого файла.
+Если `python3` недоступен, проверьте наличие команды `python`.
 
 После запуска проверьте, что в корне проекта появился каталог
 `allure-results`.
@@ -110,9 +91,8 @@ python -m pytest test
 
 1.  Откройте Jenkins.
 2.  Выберите **Создать Item**.
-3.  Укажите имя задания, например `qa_automation_jenkins_demo`.
-4.  Выберите тип **Свободный стиль (Freestyle project)**.
-5.  Нажмите **ОК**.
+3.  Укажите имя, например `qa_automation_jenkins_demo`.
+4.  Выберите **Свободный стиль (Freestyle project)** и нажмите **ОК**.
 
 ### 2. Подключение GitHub
 
@@ -128,27 +108,19 @@ Jenkins не может получить репозиторий, проверь�
 
 ### 3. Выбор Jenkins-агента
 
-Команды сборки выполняются на агенте, поэтому на выбранном узле должны
-быть доступны:
-
--   Git;
--   Python подходящей версии;
--   возможность создать виртуальное окружение;
--   доступ к PyPI или внутреннему зеркалу пакетов для установки
-    зависимостей.
+На выбранном агенте должны быть доступны Git, Python, создание
+виртуального окружения и установка пакетов.
 
 Чтобы ограничить задание конкретным агентом:
 
 1.  Откройте задание → **Настроить**.
-2.  В разделе **Общее** включите **Ограничить выполнение проекта**
-    (название может немного отличаться).
+2.  В разделе **Общее** включите **Ограничить выполнение проекта**.
 3.  Укажите метку агента в поле **Выражение метки**.
 4.  Сохраните настройки.
 
-Доступные узлы и их метки можно посмотреть в **Управление Jenkins →
-Узлы**.
+Доступные узлы и их метки находятся в **Управление Jenkins → Узлы**.
 
-Проверить наличие Python на Linux-агенте можно командами:
+Проверка Python на Linux-агенте:
 
 ``` bash
 command -v python || true
@@ -157,10 +129,9 @@ python --version 2>/dev/null || true
 python3 --version 2>/dev/null || true
 ```
 
-Если ни `python`, ни `python3` не найдены, установите Python на агент
-или выберите другой узел. Например, ошибка `python3: not found`
-означает, что Jenkins не смог найти исполняемый файл Python с таким
-именем.
+Если обе команды отсутствуют, установите Python на агент или выберите
+другой узел. Ошибка `python3: not found` означает, что Jenkins не нашёл
+исполняемый файл с таким именем.
 
 ### 4. Команда сборки для Linux
 
@@ -172,16 +143,8 @@ python3 -m venv .venv
 .venv/bin/python -m pytest test
 ```
 
-Если на агенте Python доступен под именем `python`, замените первую
-команду на:
-
-``` bash
-python -m venv .venv
-```
-
-Использование `.venv/bin/python` позволяет явно запускать Python из
-созданного окружения, не полагаясь на активацию виртуального окружения в
-shell.
+Если Python на агенте вызывается командой `python`, используйте её
+вместо `python3` в первой строке.
 
 ### 5. Команда сборки для Windows
 
@@ -196,106 +159,88 @@ python -m pytest test
 
 ## Настройка Allure в Jenkins
 
-Allure Report в этом проекте используется как часть CI-процесса.
-Генерация HTML-отчёта выполняется плагином Jenkins на основании файлов,
+Allure Report формируется плагином Jenkins на основании файлов,
 созданных Pytest.
 
 ### 1. Установка плагина
 
 1.  Откройте **Управление Jenkins → Плагины**.
-2.  Найдите плагин **Allure** (Allure Jenkins Plugin).
-3.  Установите его и перезапустите Jenkins, если это потребуется.
+2.  Найдите и установите **Allure Jenkins Plugin**.
+3.  Перезапустите Jenkins, если это потребуется.
 
 ### 2. Настройка Allure Commandline
 
 1.  Перейдите в **Управление Jenkins → Инструменты**.
-2.  Найдите раздел **Allure Commandline**.
-3.  Добавьте установку Allure.
-4.  Выберите автоматическую установку рекомендуемой версии либо укажите
+2.  Найдите **Allure Commandline**.
+3.  Добавьте установку Allure: автоматическую рекомендуемую версию либо
     уже установленный Allure Commandline.
-5.  Сохраните настройки.
+4.  Сохраните настройки.
 
-В зависимости от версии Allure Jenkins Plugin и конфигурации Jenkins
-доступные варианты установки могут отличаться.
-
-### 3. Публикация отчёта в задании Freestyle
+### 3. Публикация отчёта
 
 1.  Откройте задание → **Настроить**.
-2.  Найдите раздел **Действия после сборки**.
-3.  Добавьте действие **Allure Report**.
-4.  В поле пути к результатам укажите:
+2.  В разделе **Действия после сборки** добавьте **Allure Report**.
+3.  В поле пути к результатам укажите:
 
 ``` text
 allure-results
 ```
 
-5.  Сохраните задание и запустите сборку.
+4.  Сохраните задание и запустите сборку.
 
-После выполнения сборки откройте её страницу. При корректной настройке
-появится ссылка на Allure Report.
+После успешной обработки результатов на странице сборки появится ссылка
+**Allure Report**.
 
-> Важно: `allure-results` --- это каталог с результатами, который
-> создаёт Pytest. Jenkins Allure Plugin читает его и формирует отчёт.
-> Если каталог пустой или не создан, отчёт не сможет показать результаты
-> тестирования.
+> `allure-results` --- каталог исходных результатов Pytest. Jenkins
+> Allure Plugin читает его и формирует отчёт. Если каталог пустой или не
+> создан, отчёт не сможет показать результаты.
 
-## Как проверить результат
+## Проверка результата
 
 После запуска сборки проверьте:
 
 1.  В Console Output нет ошибок подготовки окружения и установки
     зависимостей.
-2.  Pytest действительно запустился и вывел итог выполнения тестов.
+2.  Pytest запустился и вывел итог выполнения тестов.
 3.  В рабочем каталоге сборки создан `allure-results`.
 4.  На странице сборки Jenkins доступна ссылка **Allure Report**.
 5.  В отчёте отображаются тесты и их статусы.
 
-## Позитивные и негативные сценарии
+## Обработка падений тестов
 
-Если в наборе есть тесты, которые намеренно завершаются ошибкой, это
-позволяет проверить, как Jenkins обрабатывает ненулевой код завершения
-Pytest и как ошибки отображаются в Allure.
-
-Команда запуска всего набора:
+Если тесты намеренно завершаются ошибкой, можно проверить, как Jenkins
+обрабатывает ненулевой код завершения Pytest и как результаты
+отображаются в Allure.
 
 ``` bash
 python -m pytest test
 ```
 
-Pytest возвращает ненулевой код завершения, если тесты завершились с
-ошибками. В таком случае Jenkins обычно помечает сборку как **FAILURE**.
-Это ожидаемое поведение для демонстрации обработки падений.
+Если тесты падают, Pytest возвращает ненулевой код завершения, и Jenkins
+обычно помечает сборку как **FAILURE**. Для демонстрации обработки
+ошибок это ожидаемо.
 
-Не рекомендуется добавлять `|| true`:
+Не рекомендуется использовать:
 
 ``` bash
 python -m pytest test || true
 ```
 
-Такая конструкция маскирует код ошибки Pytest и может привести к статусу
-**SUCCESS**, даже если тесты упали. Использовать её стоит только для
-отдельного эксперимента с обработкой статуса, но не в обычной
-CI-проверке.
+Эта конструкция маскирует код ошибки Pytest и может привести к статусу
+**SUCCESS**, даже если тесты упали. Она подходит только для отдельного
+эксперимента, но не для обычной CI-проверки.
 
 ## Типовые проблемы
 
 ### `python3: not found`
 
 Python не установлен на агенте либо доступен под другим именем.
-
-Проверьте:
-
-``` bash
-command -v python
-command -v python3
-```
-
-Установите Python или выберите агент, на котором он доступен.
+Проверьте `command -v python` и `command -v python3`, затем установите
+Python или выберите другой агент.
 
 ### `No module named pytest`
 
-Зависимости не установлены в используемое окружение. Проверьте
-`requirements.txt` и выполните:
+Зависимости не установлены в используемое окружение:
 
 ``` bash
 .venv/bin/python -m pip install -r requirements.txt
@@ -303,36 +248,27 @@ command -v python3
 
 ### Allure Report не появился
 
-Проверьте:
+Проверьте, что: - установлен Allure Jenkins Plugin; - настроен Allure
+Commandline в **Управление Jenkins → Инструменты**; - в задании
+добавлено действие **Allure Report**; - путь к результатам указан как
+`allure-results`; - Pytest создал файлы результатов; - в
+`requirements.txt` присутствует интеграция Pytest с Allure
+(`allure-pytest`).
 
--   установлен ли Allure Jenkins Plugin;
--   настроен ли Allure Commandline в **Управление Jenkins →
-    Инструменты**;
--   добавлено ли действие **Allure Report** в задании;
--   совпадает ли путь в настройках публикации с `allure-results`;
--   сформировал ли Pytest файлы результатов;
--   присутствует ли в зависимостях проекта интеграция Pytest с Allure
-    (`allure-pytest`).
+### Отчёт пустой
 
-### Отчёт появился, но в нём нет тестов
-
-Проверьте, что Pytest запускается из корня проекта и использует
-конфигурацию `pytest.ini`. В ней должен применяться параметр:
-
-``` text
---alluredir=allure-results
-```
-
-Также убедитесь, что тесты действительно были обнаружены и выполнены.
+Убедитесь, что Pytest запускается из корня проекта, читает `pytest.ini`,
+обнаруживает тесты и создаёт файлы в `allure-results`.
 
 ## Ссылки
 
--   GitHub repository:
-    https://github.com/redrepublics/qa_automation_jenkins_demo
--   Jenkins job: https://jenkins.qa.guru/job/qa_automation_jenkins_demo/
--   Allure Jenkins Plugin:
-    https://plugins.jenkins.io/allure-jenkins-plugin/
--   Allure Report documentation: https://allurereport.org/docs/
+-   [GitHub
+    repository](https://github.com/redrepublics/qa_automation_jenkins_demo)
+-   [Jenkins
+    job](https://jenkins.qa.guru/job/qa_automation_jenkins_demo/)
+-   [Allure Jenkins
+    Plugin](https://plugins.jenkins.io/allure-jenkins-plugin/)
+-   [Allure Report documentation](https://allurereport.org/docs/)
 
 ------------------------------------------------------------------------
 
